@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Aliya AI — command line entry point.
+ * HARYN AI — command line entry point.
  *
- *   aliya-ai serve              start the local server + UI (default)
- *   aliya-ai analyze <repoUrl>  index a public GitHub repository
- *   aliya-ai list               list indexed repositories
- *   aliya-ai status [repoId]    show the index status of a repository
- *   aliya-ai clean [repoId]     delete a repository's cached clone + analysis
- *   aliya-ai prepare            install and build the web UI only
+ *   haryn-ai serve              start the local server + UI (default)
+ *   haryn-ai analyze <repoUrl>  index a public GitHub repository
+ *   haryn-ai list               list indexed repositories
+ *   haryn-ai status [repoId]    show the index status of a repository
+ *   haryn-ai clean [repoId]     delete a repository's cached clone + analysis
+ *   haryn-ai prepare            install and build the web UI only
  *
- * Deliberately dependency-free: it has to run straight from `npx aliya-ai`
+ * Deliberately dependency-free: it has to run straight from `npx haryn-ai`
  * before anything else is installed.
  */
 const path = require('path')
@@ -38,17 +38,18 @@ function die(message) {
 
 function usage() {
   line('')
-  line(`  ${bold('Aliya AI')} ${dim(`v${pkg.version}`)} — understand any GitHub repository`)
+  line(`  ${bold('HARYN AI')} ${dim(`v${pkg.version}`)} — understand any GitHub repository`)
+  line(dim('  Created and developed by Aryan Singh'))
   line('')
   line(`  ${bold('Usage')}`)
-  line('    aliya-ai serve                 start the local app and open it in your browser')
-  line('    aliya-ai analyze <repoUrl>     index a public GitHub repository')
-  line('    aliya-ai list                  list indexed repositories')
-  line('    aliya-ai status [repoId]       show index status (defaults to the newest)')
-  line("    aliya-ai clean [repoId]        delete a repository's clone and analysis")
-  line('    aliya-ai impact <path> [repo]  what breaks if this file changes')
-  line('    aliya-ai trace <a> <b> [repo]  shortest import chain between two files')
-  line('    aliya-ai prepare               install and build the web UI only')
+  line('    haryn-ai serve                 start the local app and open it in your browser')
+  line('    haryn-ai analyze <repoUrl>     index a public GitHub repository')
+  line('    haryn-ai list                  list indexed repositories')
+  line('    haryn-ai status [repoId]       show index status (defaults to the newest)')
+  line("    haryn-ai clean [repoId]        delete a repository's clone and analysis")
+  line('    haryn-ai impact <path> [repo]  what breaks if this file changes')
+  line('    haryn-ai trace <a> <b> [repo]  shortest import chain between two files')
+  line('    haryn-ai prepare               install and build the web UI only')
   line('')
   line(`  ${bold('Options')}`)
   line('    --port <n>      port for the local server (default 3001)')
@@ -57,15 +58,15 @@ function usage() {
   line('    --version, -v   print the version')
   line('')
   line(`  ${bold('Examples')}`)
-  line('    npx aliya-ai@latest serve')
-  line('    aliya-ai analyze https://github.com/owner/repo')
+  line('    npx haryn-ai@latest serve')
+  line('    haryn-ai analyze https://github.com/owner/repo')
   line('')
 }
 
 function assertNodeVersion() {
   const major = Number(process.versions.node.split('.')[0])
   if (Number.isFinite(major) && major < 20) {
-    die(`Aliya AI needs Node 20 or newer — you are on ${process.versions.node}.`)
+    die(`HARYN AI needs Node 20 or newer — you are on ${process.versions.node}.`)
   }
 }
 
@@ -98,7 +99,7 @@ function runNpm(args, label, { strict = true } = {}) {
 
 /**
  * A published package ships a prebuilt `client/dist`, so this is a no-op for
- * `npx aliya-ai serve`. A fresh git clone has neither the client modules nor a
+ * `npx haryn-ai serve`. A fresh git clone has neither the client modules nor a
  * build, and this fills both in — that is what makes `npm install && npm start`
  * enough on a clean machine.
  *
@@ -106,7 +107,7 @@ function runNpm(args, label, { strict = true } = {}) {
  * survive a failed build without taking the whole install down with it.
  */
 function ensureFrontend({ quiet = false, strict = true } = {}) {
-  if (process.env.ALIYA_SKIP_DEPS === '1') return
+  if (process.env.HARYN_SKIP_DEPS === '1') return
 
   const distIndex = path.join(ROOT, 'client', 'dist', 'index.html')
   const distAssets = path.join(ROOT, 'client', 'dist', 'assets')
@@ -155,10 +156,11 @@ function serve(argv) {
   const port = Number(readFlag(argv, '--port', process.env.PORT || 3001))
   if (!Number.isInteger(port) || port < 1 || port > 65535) die('--port must be a number between 1 and 65535.')
   process.env.PORT = String(port)
-  if (argv.includes('--no-open')) process.env.ALIYA_SKIP_OPEN = '1'
+  if (argv.includes('--no-open')) process.env.HARYN_SKIP_OPEN = '1'
 
   line('')
-  line(`  ${bold('Aliya AI')} ${dim(`v${pkg.version}`)}`)
+  line(`  ${bold('HARYN AI')} ${dim(`v${pkg.version}`)}`)
+  line(dim('  Created and developed by Aryan Singh'))
   line(`  ${green('→')} http://127.0.0.1:${port}`)
   line(dim('  Paste a public GitHub repository URL to begin. Ctrl+C to stop.'))
   line('')
@@ -170,7 +172,7 @@ function serve(argv) {
 
 async function analyze(argv) {
   const target = argv.find((arg) => !arg.startsWith('-'))
-  if (!target) die('Usage: aliya-ai analyze <https://github.com/owner/repo>')
+  if (!target) die('Usage: haryn-ai analyze <https://github.com/owner/repo>')
 
   ensureFrontend()
 
@@ -215,7 +217,7 @@ async function analyze(argv) {
     line(`    ${files} files · ${nodes} nodes · ${edges} edges`)
     line(`    ${dim('repo id:')} ${analysis.repoId}`)
     line('')
-    line(`  Next: ${bold('aliya-ai serve')} and open the repository from Recent Projects.`)
+    line(`  Next: ${bold('haryn-ai serve')} and open the repository from Recent Projects.`)
     line('')
   } catch (error) {
     if (process.stdout.isTTY) process.stdout.write('\r'.padEnd(70) + '\r')
@@ -230,7 +232,7 @@ function list() {
   if (!repos.length) {
     line('')
     line(dim('  No repositories indexed yet.'))
-    line(`  Run ${bold('aliya-ai analyze https://github.com/owner/repo')} first.`)
+    line(`  Run ${bold('haryn-ai analyze https://github.com/owner/repo')} first.`)
     line('')
     return
   }
@@ -253,7 +255,7 @@ function pickRepo(store, repoId) {
     return repo
   }
   const repos = store.listRepos()
-  if (!repos.length) die('No repositories indexed yet. Run `aliya-ai analyze <repoUrl>` first.')
+  if (!repos.length) die('No repositories indexed yet. Run `haryn-ai analyze <repoUrl>` first.')
   return store.getRepo(repos[0].repoId) || repos[0]
 }
 
@@ -297,7 +299,7 @@ function clean(argv) {
 /**
  * Resolve a path the user typed against the graph.
  *
- * A bare path was always assumed to be a file, so `aliya-ai impact src/components`
+ * A bare path was always assumed to be a file, so `haryn-ai impact src/components`
  * looked up `file:src/components` and reported "no such node" for a folder that
  * exists. Windows paths arrive with backslashes, and the graph stores forward
  * slashes, so normalise first.
@@ -326,7 +328,7 @@ function printLimitations(limitations) {
 
 function impact(argv) {
   const positional = argv.filter((arg) => !arg.startsWith('-'))
-  if (!positional[0]) die('Usage: aliya-ai impact <file path or node id> [repoId]')
+  if (!positional[0]) die('Usage: haryn-ai impact <file path or node id> [repoId]')
 
   const store = openStore()
   const repo = pickRepo(store, positional[1])
@@ -373,7 +375,7 @@ function impact(argv) {
 
 function trace(argv) {
   const positional = argv.filter((arg) => !arg.startsWith('-'))
-  if (positional.length < 2) die('Usage: aliya-ai trace <from> <to> [repoId]')
+  if (positional.length < 2) die('Usage: haryn-ai trace <from> <to> [repoId]')
 
   const store = openStore()
   const repo = pickRepo(store, positional[2])

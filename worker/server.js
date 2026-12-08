@@ -64,4 +64,4 @@ const server = http.createServer(async (req, res) => {
   }
   return json(res, 404, { error: "not found" });
 });
-server.listen(PORT, "0.0.0.0", () => console.log(`Aliya worker listening on ${PORT}`));
+server.listen(PORT, "0.0.0.0", () => console.log(`Haryn worker listening on ${PORT}`));

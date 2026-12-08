@@ -20,7 +20,7 @@ const {
   isGeneratedArtifact,
 } = require('./server/search-index');
 
-const REPO_DIR = path.join(__dirname, '.aliya-ai', 'repos');
+const REPO_DIR = path.join(__dirname, '.haryn-ai', 'repos');
 
 // ─── Fixtures ────────────────────────────────────────────────────────
 
@@ -96,7 +96,7 @@ function readRepoFiles(repoPath) {
 
 function loadAnalysis(repoName) {
   try {
-    const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '.aliya-ai/projects.json'), 'utf8'));
+    const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '.haryn-ai/projects.json'), 'utf8'));
     const list = Array.isArray(projects) ? projects : projects.projects || [];
     return list.find((project) => project.analysis?.repoName === repoName)?.analysis || null;
   } catch {

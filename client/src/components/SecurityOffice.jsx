@@ -77,7 +77,7 @@ function saveReport(scan, format) {
   if (format === "json") content = JSON.stringify(scan, null, 2);
   else
     content = [
-      `# Aliya Security Office — assessment`,
+      `# Haryn Security Office — assessment`,
       `\nStatus: ${scan.status} | Mode: ${scan.mode} | Created: ${scan.createdAt}`,
       `\nRepository: ${scan.scope.repoUrl || "Not supplied"}\nWebsite: ${scan.scope.siteUrl || "Not supplied"}\nCommit: ${scan.coverage.commit || "Not inspected"}`,
       `\n## Summary\n${scan.summary || "Mission has not completed."}`,
@@ -92,7 +92,7 @@ function saveReport(scan, format) {
   );
   const a = document.createElement("a");
   a.href = url;
-  a.download = `aliya-security-${scan.id.slice(0, 8)}.${format === "json" ? "json" : "md"}`;
+  a.download = `haryn-security-${scan.id.slice(0, 8)}.${format === "json" ? "json" : "md"}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -155,7 +155,7 @@ function Evidence({ scan }) {
               className="so-button so-button-primary"
               onClick={() => {
                 const blob = generateSecurityPdfReport({ scan });
-                downloadBlob(blob, `aliya-security-office-${scan.id.slice(0, 8)}.pdf`);
+                downloadBlob(blob, `haryn-security-office-${scan.id.slice(0, 8)}.pdf`);
               }}
             >
               <FileText size={15} />
@@ -252,7 +252,7 @@ export default function SecurityOffice({
   const [scan, setScan] = useState(null);
   const [scanId, setScanId] = useState(() => {
     try {
-      return localStorage.getItem("aliya-security-mission") || "";
+      return localStorage.getItem("haryn-security-mission") || "";
     } catch {
       return "";
     }
@@ -373,7 +373,7 @@ export default function SecurityOffice({
     setScanId(id);
     setConnectionError("");
     try {
-      localStorage.setItem("aliya-security-mission", id);
+      localStorage.setItem("haryn-security-mission", id);
     } catch {
       /* Storage is optional. */
     }
@@ -400,7 +400,7 @@ export default function SecurityOffice({
       setTab("office");
       setSelected("atlas");
       try {
-        localStorage.setItem("aliya-security-mission", data.id);
+        localStorage.setItem("haryn-security-mission", data.id);
       } catch {
         /* Storage is optional. */
       }
@@ -440,7 +440,7 @@ export default function SecurityOffice({
     setConnectionError("");
     setAuthorized(false);
     try {
-      localStorage.removeItem("aliya-security-mission");
+      localStorage.removeItem("haryn-security-mission");
     } catch {
       /* Storage is optional. */
     }
@@ -452,9 +452,9 @@ export default function SecurityOffice({
           <button
             onClick={onClose}
             className="so-wordmark"
-            aria-label="Back to Aliya AI"
+            aria-label="Back to HARYN AI"
           >
-            Aliya<span>AI</span>
+            HARYN <span>AI</span>
           </button>
           <span className="so-nav-divider" />
           <span className="so-nav-department">
@@ -498,7 +498,7 @@ export default function SecurityOffice({
               <br />
               EVIDENCE.
             </strong>
-            <span>ALIYA / SECURITY LAB</span>
+            <span>HARYN / SECURITY LAB</span>
           </div>
         </section>
         <div className="so-mission-bar">
@@ -988,7 +988,7 @@ export default function SecurityOffice({
         </div>
         {tab !== "evidence" && <Evidence scan={scan} />}
         <footer className="so-footer">
-          <span>ALIYA AI / SECURITY OFFICE</span>
+          <span>HARYN AI / SECURITY OFFICE</span>
           <p>
             Evidence over guesswork. A useful starting point, never a security
             guarantee.

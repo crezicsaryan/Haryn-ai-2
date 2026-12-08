@@ -3,6 +3,7 @@ node_modules/
 .DS_Store
 output/
 tmp/
+.haryn-ai/
 .aliya-ai/
 client/dist/
 client/lint-results.txt
@@ -13,6 +14,9 @@ brag-output/
 .freebuff/
 server.log
 --full-page
+
+# Local generation / QA artifacts (scripts + contact sheets)
+generated/
 
 # Never commit a key
 .env

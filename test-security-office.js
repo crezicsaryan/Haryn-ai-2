@@ -22,7 +22,7 @@ const express = require("express");
 const { once } = require("node:events");
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 async function temporary(t) {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "aliya-office-"));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "haryn-office-"));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   return dir;
 }

@@ -66,7 +66,7 @@ async function reviewWithAI(agent, context, ai, signal) {
       generationConfig: { maxOutputTokens: 1500 },
     };
   } else if (ai.provider === "custom") {
-    endpoint = `${process.env.ALIYA_CUSTOM_BASE_URL || "http://localhost:11434/v1"}/chat/completions`;
+    endpoint = `${process.env.HARYN_CUSTOM_BASE_URL || "http://localhost:11434/v1"}/chat/completions`;
     if (ai.apiKey) headers.Authorization = `Bearer ${ai.apiKey}`;
     body = {
       model: ai.model,

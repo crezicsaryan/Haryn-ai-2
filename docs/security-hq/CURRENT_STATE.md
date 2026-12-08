@@ -1,6 +1,6 @@
 # Security HQ current state
 
-The existing Aliya AI application is a React/Vite single-page client with an Express backend. Repository analysis, architecture intelligence, graph views, RAG chat and PDF reporting predate Security HQ and remain available. Security HQ is an additive feature at `#security-office` and `/api/security`.
+The existing HARYN AI application is a React/Vite single-page client with an Express backend. Repository analysis, architecture intelligence, graph views, RAG chat and PDF reporting predate Security HQ and remain available. Security HQ is an additive feature at `#security-office` and `/api/security`.
 
 ## Capability matrix
 
@@ -18,7 +18,7 @@ The existing Aliya AI application is a React/Vite single-page client with an Exp
 | Bounded parallel specialist work | Verified | Nine specialists run concurrently; reviewer, report and lead stages follow |
 | Evidence status and redaction | Verified | `security-checks.js`; all findings remain `needs-review` or `observed` |
 | AI provider review | Implemented, provider-dependent | `security-ai.js`; deterministic tests use a stub; live API requires user key |
-| Mission history and restart recovery | Verified | local JSON snapshots under `.aliya-ai/security-office/` |
+| Mission history and restart recovery | Verified | local JSON snapshots under `.haryn-ai/security-office/` |
 | Real-time event protocol | Implemented as replayable event log | Sequence, timestamp, agent and kind in `scan.events`; polling restores state |
 | Active testing / exploit validation | Unsupported by design | No target code execution or active exploitation is enabled |
 | Container sandbox / browser lab | Unsupported | Requires a separately provisioned worker service |

@@ -207,7 +207,7 @@ const MODEL_CATALOG = {
   },
   custom: {
     label: 'Custom / local OpenAI-compatible',
-    docsUrl: 'https://github.com/Gokul369Raj/aliya-ai-2#ai-configuration',
+    docsUrl: 'https://github.com/crezicsaryan/Haryn-AI#ai-configuration',
     supportsCustomModel: true,
     models: [
       { id: '__custom__', label: 'Enter a model ID', recommended: true },

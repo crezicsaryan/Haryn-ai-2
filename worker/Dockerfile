@@ -1,5 +1,5 @@
 FROM node:20-bookworm-slim
-RUN groupadd --gid 10001 aliya && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin aliya
+RUN groupadd --gid 10001 haryn && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin haryn
 WORKDIR /app
 COPY worker/package.json ./package.json
 COPY worker/server.js ./server.js

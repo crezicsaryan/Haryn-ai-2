@@ -14,14 +14,14 @@ const path = require('path');
 const { buildArchitectureIntelligence, extractRouteDefinitions } = require('./server/architecture-intelligence');
 const { TEXT_FILE_EXTENSIONS, IGNORED_DIRECTORY_NAMES, MAX_TEXT_FILE_BYTES } = require('./server/constants');
 
-const REPO_DIR = path.join(__dirname, '.aliya-ai', 'repos');
+const REPO_DIR = path.join(__dirname, '.haryn-ai', 'repos');
 
 // Real repos must not report risks driven by docs, assets or normal framework
 // setup code. These are the shapes that previously produced false positives.
 const PRECISION_REPOS = [
   { prefix: 'expressjs__express__', label: 'express' },
   { prefix: 'jigar-sable__flipkart-mern__', label: 'flipkart-mern' },
-  { prefix: 'Gokul369Raj__aliya-ai-2__', label: 'aliya-ai-2' },
+  { prefix: 'crezicsaryan__Haryn-AI__', label: 'haryn-ai-2' },
   { prefix: 'github__copilot-engine-sdk__', label: 'copilot-engine-sdk' },
   // Docs-heavy repo: README/scratchpad code samples must not become risks.
   { prefix: 'github__gh-aw-threat-detection__', label: 'gh-aw-threat-detection' },

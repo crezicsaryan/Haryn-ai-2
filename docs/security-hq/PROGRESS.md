@@ -7,7 +7,7 @@ Last verified: 2026-12-06.
 - Website passive review now inspects up to 12 same-host linked JavaScript assets and reports exposed Telegram token patterns with redacted evidence.
 - ZAP, Semgrep, OSV-Scanner, Gitleaks, Trivy and Playwright are registered as worker-gated adapters; the local deployment intentionally performs no host-process or active-target execution.
 - Clone-runnable worker scaffold added with rootless Docker Compose, read-only checkout, no network by default, CPU/memory/PID/time limits, bearer authorization and emergency stop.
-- Claude BugHunter passive capabilities are mapped into the Aliya registry; active injection, authorization, upload, race and RCE capabilities remain worker-gated.
+- Claude BugHunter passive capabilities are mapped into the Haryn registry; active injection, authorization, upload, race and RCE capabilities remain worker-gated.
 - Brute-force/rate-limit, SSRF metadata, SQLi/XSS, file upload, race-condition, auth/MFA, deserialization/RCE and HTTP-smuggling capabilities are explicitly registered as disabled laboratory/worker checks.
 - Client production build passes.
 - Security Office PDF export now includes a 13+ page evidence report with agent check IDs, event counts, findings, capability status and provenance; legacy scans receive a transparent deterministic-catalog fallback.

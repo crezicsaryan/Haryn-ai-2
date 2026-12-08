@@ -18,14 +18,14 @@ const { TEXT_FILE_EXTENSIONS, IGNORED_DIRECTORY_NAMES, MAX_TEXT_FILE_BYTES } = r
 // Capabilities that must never be invented for a repo that lacks them.
 const CAPABILITY_IDS = ['auth', 'payment', 'cache', 'websocket', 'microservice', 'ai', 'db', 'state', 'event', 'error'];
 
-const REPO_DIR = path.join(__dirname, '.aliya-ai', 'repos');
+const REPO_DIR = path.join(__dirname, '.haryn-ai', 'repos');
 
 // name → { prefix, mustHave: [], mustNotHave: [] }
 // Repos are re-cloned under a new id on every analysis, so resolve the newest
 // clone whose directory name starts with the repo prefix.
 const EXPECTATIONS = {
-  'aliya-ai-2': {
-    prefix: 'Gokul369Raj__aliya-ai-2__',
+  'haryn-ai-2': {
+    prefix: 'crezicsaryan__Haryn-AI__',
     mustHave: ['application', 'component', 'ai'],
     mustNotHave: ['payment', 'websocket', 'microservice', 'cache', 'auth', 'db'],
   },

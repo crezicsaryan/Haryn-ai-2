@@ -19,7 +19,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = __dirname;
-const STORAGE = fs.mkdtempSync(path.join(os.tmpdir(), 'aliya-store-'));
+const STORAGE = fs.mkdtempSync(path.join(os.tmpdir(), 'haryn-store-'));
 const REPOS = path.join(STORAGE, 'repos');
 
 let failures = 0;
@@ -42,10 +42,10 @@ function runInChild(script) {
     cwd: ROOT,
     env: {
       ...process.env,
-      ALIYA_STORAGE_ROOT: STORAGE,
+      HARYN_STORAGE_ROOT: STORAGE,
       // Child scripts live in a temp dir, so `./server/store.js` would resolve
       // against that dir — hand them the absolute path instead.
-      ALIYA_STORE_MODULE: path.join(ROOT, 'server', 'store.js'),
+      HARYN_STORE_MODULE: path.join(ROOT, 'server', 'store.js'),
     },
     encoding: 'utf8',
   });
@@ -69,7 +69,7 @@ const fakeAnalysis = (name) => ({ repoName: name, repoUrl: `https://github.com/x
 // ── Seed: one repository on disk ────────────────────────────────────────────
 const seedDir = makeRepoDir('repo_seed');
 runInChild(`
-  const store = require(process.env.ALIYA_STORE_MODULE);
+  const store = require(process.env.HARYN_STORE_MODULE);
   store.saveRepo({ repoId: 'repo_seed', repoPath: ${JSON.stringify(seedDir)}, analysis: ${JSON.stringify(fakeAnalysis('seed'))} });
 `);
 
@@ -85,7 +85,7 @@ const touchDir = makeRepoDir('repo_touch');
 const combined = runInChild(`
   const path = require('path');
   const { spawnSync } = require('child_process');
-  const store = require(process.env.ALIYA_STORE_MODULE);
+  const store = require(process.env.HARYN_STORE_MODULE);
 
   // Store is now loaded with only repo_seed in memory, exactly like a server
   // that has been running since before the next save.
@@ -94,7 +94,7 @@ const combined = runInChild(`
 
   // Another process saves a new repo.
   const writer = spawnSync(process.execPath, ['-e', \`
-    const s = require(process.env.ALIYA_STORE_MODULE);
+    const s = require(process.env.HARYN_STORE_MODULE);
     s.saveRepo({ repoId: 'repo_late', repoPath: ${JSON.stringify(lateDir)}, analysis: ${JSON.stringify(fakeAnalysis('late'))} });
   \`], { cwd: process.cwd(), env: process.env, encoding: 'utf8' });
   if (writer.status !== 0) { console.error(writer.stderr); process.exit(1); }
@@ -115,7 +115,7 @@ check('no duplicate records', new Set(ids).size === ids.length, `${ids.length} r
 
 // ── Deletion must not be undone by a stale copy ─────────────────────────────
 const deleteResult = runInChild(`
-  const store = require(process.env.ALIYA_STORE_MODULE);
+  const store = require(process.env.HARYN_STORE_MODULE);
   store.deleteRepo('repo_late');
   console.log('DELETED');
 `);
@@ -125,7 +125,7 @@ check('delete removed the record', deleteResult.includes('DELETED') && !afterDel
 
 // A second process, started fresh, must not resurrect it either.
 runInChild(`
-  const store = require(process.env.ALIYA_STORE_MODULE);
+  const store = require(process.env.HARYN_STORE_MODULE);
   store.saveRepo({ repoId: 'repo_touch', repoPath: ${JSON.stringify(touchDir)}, analysis: ${JSON.stringify(fakeAnalysis('touch'))} });
 `);
 check('a later write does not resurrect a deleted repo', !readFile().some((r) => r.repoId === 'repo_late'), readFile().map((r) => r.repoId).join(', '));
@@ -134,12 +134,12 @@ check('a later write does not resurrect a deleted repo', !readFile().some((r) =>
 const visibleDir = makeRepoDir('repo_visible');
 const visibility = runInChild(`
   const { spawnSync } = require('child_process');
-  const store = require(process.env.ALIYA_STORE_MODULE);
+  const store = require(process.env.HARYN_STORE_MODULE);
 
   console.log('BEFORE:' + (store.getRepo('repo_visible') ? 'present' : 'missing'));
 
   const writer = spawnSync(process.execPath, ['-e', \`
-    const s = require(process.env.ALIYA_STORE_MODULE);
+    const s = require(process.env.HARYN_STORE_MODULE);
     s.saveRepo({ repoId: 'repo_visible', repoPath: ${JSON.stringify(visibleDir)}, analysis: ${JSON.stringify(fakeAnalysis('visible'))} });
   \`], { cwd: process.cwd(), env: process.env, encoding: 'utf8' });
   if (writer.status !== 0) { console.error(writer.stderr); process.exit(1); }
@@ -156,10 +156,10 @@ check('listRepos sees a repo saved by another process', visibility.includes('LIS
 const orphanDir = makeRepoDir('repo_orphan');
 const orphanDelete = runInChild(`
   const { spawnSync } = require('child_process');
-  const store = require(process.env.ALIYA_STORE_MODULE);
+  const store = require(process.env.HARYN_STORE_MODULE);
 
   const writer = spawnSync(process.execPath, ['-e', \`
-    const s = require(process.env.ALIYA_STORE_MODULE);
+    const s = require(process.env.HARYN_STORE_MODULE);
     s.saveRepo({ repoId: 'repo_orphan', repoPath: ${JSON.stringify(orphanDir)}, analysis: ${JSON.stringify(fakeAnalysis('orphan'))} });
   \`], { cwd: process.cwd(), env: process.env, encoding: 'utf8' });
   if (writer.status !== 0) { console.error(writer.stderr); process.exit(1); }

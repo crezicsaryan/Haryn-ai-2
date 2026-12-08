@@ -1,9 +1,11 @@
-# Aliya AI
+# HARYN AI
+
+**Created and developed by Aryan Singh.**
 
 **Google Maps for codebases** — point it at any public GitHub repository and get a 3D graph
 you can read, an AI that answers from the real code, and a blast radius for every file.
 
-Aliya AI is a local-first developer tool. It clones the repository to your machine, parses it
+HARYN AI is a local-first developer tool. It clones the repository to your machine, parses it
 locally, and never sends your source anywhere. The only network call it makes is the one you
 configure yourself, with your own model key.
 
@@ -16,21 +18,21 @@ Pick whichever fits — all three end up on the same local app.
 ### One command, nothing to install
 
 ```bash
-npx aliya-ai@latest serve
+npx haryn-ai@latest serve
 ```
 
 ### Install it globally
 
 ```bash
-npm install -g aliya-ai
-aliya-ai serve
+npm install -g haryn-ai
+haryn-ai serve
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/Gokul369Raj/aliya-ai-2.git
-cd aliya-ai-2
+git clone https://github.com/crezicsaryan/Haryn-AI.git
+cd Haryn-AI
 npm install     # installs the server, then installs and builds the web UI
 npm start       # opens the app
 ```
@@ -52,8 +54,8 @@ are no Unix-only flags anywhere. Install two things first:
    `git` is not on `PATH` and the clone step fails.
 
 ```powershell
-git clone https://github.com/Gokul369Raj/aliya-ai-2.git
-cd aliya-ai-2
+git clone https://github.com/crezicsaryan/Haryn-AI.git
+cd Haryn-AI
 npm install
 npm start
 ```
@@ -73,20 +75,20 @@ What is handled for Windows specifically:
 ## CLI
 
 ```
-aliya-ai serve                 start the local app and open it in the browser
-aliya-ai analyze <repoUrl>     index a public GitHub repository from the terminal
-aliya-ai list                  list indexed repositories
-aliya-ai status [repoId]       show index status (defaults to the newest)
-aliya-ai clean [repoId]        delete a repository's clone and analysis
-aliya-ai impact <path> [repo]  what breaks if this file changes
-aliya-ai trace <a> <b> [repo]  shortest import chain between two files
-aliya-ai prepare               install and build the web UI only
+haryn-ai serve                 start the local app and open it in the browser
+haryn-ai analyze <repoUrl>     index a public GitHub repository from the terminal
+haryn-ai list                  list indexed repositories
+haryn-ai status [repoId]       show index status (defaults to the newest)
+haryn-ai clean [repoId]        delete a repository's clone and analysis
+haryn-ai impact <path> [repo]  what breaks if this file changes
+haryn-ai trace <a> <b> [repo]  shortest import chain between two files
+haryn-ai prepare               install and build the web UI only
 ```
 
 `serve` accepts `--port 3001` and `--no-open`. `impact` accepts `--depth <n>` (default 4).
 
 ```bash
-$ aliya-ai impact src/domain/result.ts
+$ haryn-ai impact src/domain/result.ts
 
   src/domain/result.ts
   risk high
@@ -203,9 +205,9 @@ initial scan stays fast.
 
 ## Data and privacy
 
-- Everything lives in `.aliya-ai/` next to the checkout (gitignored). Repositories are cloned
+- Everything lives in `.haryn-ai/` next to the checkout (gitignored). Repositories are cloned
   there and analyses are stored in `projects.json`.
-- Set `ALIYA_STORAGE_ROOT=/some/path` to keep that workspace somewhere else — a mounted volume,
+- Set `HARYN_STORAGE_ROOT=/some/path` to keep that workspace somewhere else — a mounted volume,
   for instance.
 - **Your API key is never written to disk by the server.** It travels with the request and is
   used for that call only.
@@ -329,7 +331,7 @@ configuration may prefill the panel.
 For the main repository chat, choose **Ollama (local)** or **LM Studio (local)** and enter
 the model loaded by that server; both can work without an API key. **Custom / local
 OpenAI-compatible** remains available for another self-hosted gateway through
-`ALIYA_CUSTOM_BASE_URL` (default `http://localhost:11434/v1`). Hosted providers still
+`HARYN_CUSTOM_BASE_URL` (default `http://localhost:11434/v1`). Hosted providers still
 require their own key. Provider failures are reported with the provider response and the
 buffered request path remains available when streaming is unavailable.
 
@@ -364,7 +366,7 @@ checks finished, not that the whole vulnerability class was exhausted.
   directory entries. These are source-reading limits, not clone-size limits.
 - Two missions can run at once. AI requests time out after 45 seconds. Stopping a
   mission aborts pending work and retains finished evidence.
-- Reports live in `.aliya-ai/security-office/` (or under `ALIYA_STORAGE_ROOT`).
+- Reports live in `.haryn-ai/security-office/` (or under `HARYN_STORAGE_ROOT`).
   Temporary scan checkouts are removed at the end. Interrupted saved missions are
   labelled on restart. History lists the latest 30 reports; older reports remain
   on disk. Review notes and evidence should be treated as potentially sensitive.
@@ -405,14 +407,14 @@ by the automated suite.
 ### Optional isolated security worker
 
 The repository includes a clone-runnable worker scaffold for tool execution. It
-is separate from the Aliya web process and runs as a non-root container with a
+is separate from the Haryn web process and runs as a non-root container with a
 read-only checkout, no network by default, CPU/memory/PID limits, bounded
 runtime and an emergency stop endpoint. Tools remain disabled until reviewed
 tool images and explicit authorization are supplied.
 
 ```bash
 cp .env.security-worker.example .env.security-worker
-# Edit ALIYA_WORKER_TOKEN, ALIYA_WORKER_AUTHORIZATION_ID and ALIYA_CHECKOUT_DIR
+# Edit HARYN_WORKER_TOKEN, HARYN_WORKER_AUTHORIZATION_ID and HARYN_CHECKOUT_DIR
 docker compose --env-file .env.security-worker -f docker-compose.security-worker.yml up --build
 ```
 
@@ -420,11 +422,11 @@ The worker listens only on `127.0.0.1:8787`. Emergency stop requires the bearer 
 
 ```bash
 curl -X POST http://127.0.0.1:8787/v1/emergency-stop \
-  -H "Authorization: Bearer $ALIYA_WORKER_TOKEN"
+  -H "Authorization: Bearer $HARYN_WORKER_TOKEN"
 ```
 
 No command is accepted unless its tool ID is explicitly enabled, the request
 contains the matching authorization ID, and the workspace stays inside the
 read-only `/workspace` mount. The default image intentionally contains no
 security scanner binaries; install and pin them in a reviewed worker image
-before adding IDs to `ALIYA_WORKER_ENABLED_TOOLS`.
+before adding IDs to `HARYN_WORKER_ENABLED_TOOLS`.

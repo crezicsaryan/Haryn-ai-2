@@ -24,7 +24,7 @@ const wantsCommits = args.includes('--commits')
 const grepArg = args.find((a) => a.startsWith('--grep='))
 const writeArg = args.find((a) => a.startsWith('--write='))
 
-const projects = JSON.parse(fs.readFileSync(path.join(ROOT, '.aliya-ai/projects.json'), 'utf8'))
+const projects = JSON.parse(fs.readFileSync(path.join(ROOT, '.haryn-ai/projects.json'), 'utf8'))
 const list = Array.isArray(projects) ? projects : projects.projects || []
 const record = list
   .filter((p) => !repoName || p.analysis?.repoName === repoName)

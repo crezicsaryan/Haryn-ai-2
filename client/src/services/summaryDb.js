@@ -1,6 +1,6 @@
 import { openDB } from 'idb';
 
-const DB_NAME = 'aliya-ai-summaries';
+const DB_NAME = 'haryn-ai-summaries';
 const DB_VERSION = 1;
 
 let dbPromise;

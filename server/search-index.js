@@ -1,5 +1,5 @@
 /**
- * search-index.js — Code-aware RAG search index for Aliya AI
+ * search-index.js — Code-aware RAG search index for HARYN AI
  *
  * Builds an in-memory search index from scanned repository files.
  * Uses code-aware tokenization that understands:

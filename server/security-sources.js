@@ -139,7 +139,7 @@ async function readWebsite(value, signal, redirects = 0) {
             ? callback(null, [address])
             : callback(null, address.address, address.family),
         headers: {
-          "User-Agent": "Aliya-Security-Office/1.0 (passive-review)",
+          "User-Agent": "Haryn-Security-Office/1.0 (passive-review)",
           Accept: "text/html,application/json;q=0.8",
           "Accept-Encoding": "identity",
         },

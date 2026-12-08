@@ -12,7 +12,7 @@ const rootModules = path.join(rootDir, 'node_modules');
 const serverRuntimeNodePath = path.join(__dirname, 'server-runtime', 'node_modules');
 const isWindows = process.platform === 'win32';
 const npmCmd = isWindows ? 'npm.cmd' : 'npm';
-const backendPort = process.env.ALIYA_BACKEND_PORT || '3001';
+const backendPort = process.env.HARYN_BACKEND_PORT || '3001';
 const frontendPort = process.env.VITE_PORT || '4173';
 const npmCacheDir = path.join(rootDir, '.npm-cache');
 
@@ -29,7 +29,7 @@ function log(message) {
 
 // URL sabse pehle print karo taaki user ko turant pata chale kya khulne wala hai.
 console.log('==============================================');
-console.log(' Aliya AI — dev server start ho raha hai...');
+console.log(' HARYN AI — dev server start ho raha hai...');
 console.log(` Frontend: ${frontendUrl}`);
 console.log(` Backend:  ${backendHealthUrl}`);
 console.log(' Terminal band mat karna. Browser apne aap khulega.');
@@ -40,7 +40,7 @@ function sleep(ms) {
 }
 
 async function openBrowser(url, source) {
-  if (process.env.ALIYA_SKIP_OPEN || process.env.NO_BROWSER) {
+  if (process.env.HARYN_SKIP_OPEN || process.env.NO_BROWSER) {
     log(`Browser auto-open skip hai. Khud kholo: ${url}`);
     return false;
   }
@@ -393,7 +393,7 @@ async function main() {
     stdio: 'inherit',
     env: {
       ...process.env,
-      ALIYA_SKIP_OPEN: '1',
+      HARYN_SKIP_OPEN: '1',
       NODE_ENV: 'development',
       NODE_PATH: nodePathParts.join(path.delimiter),
       PORT: backendPort,

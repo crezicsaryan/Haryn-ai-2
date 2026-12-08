@@ -56,13 +56,13 @@
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --display: 'Space Grotesk', 'Outfit', var(--sans);
 }
-.aliya-mascot-canvas {
+.haryn-mascot-canvas {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.aliya-mascot-canvas canvas {
+.haryn-mascot-canvas canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -7435,8 +7435,9 @@ button.graph-control-btn[title="Focus Selected"] {
 }
 
 .tv-portrait-stage {
-  width: min(100%, 360px);
-  aspect-ratio: 478 / 850;
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 3 / 4;
   justify-self: end;
   display: flex;
   align-items: center;
@@ -7444,30 +7445,38 @@ button.graph-control-btn[title="Focus Selected"] {
   background: transparent;
 }
 
-.tv-portrait-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: transparent;
-  border: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tv-portrait-video {
-    animation: none;
+/* Tablet: the hero content needs the full width before the mascot sits
+   beside it, so the stacked composition starts at 900px. */
+@media (max-width: 900px) {
+  .tv-landing {
+    overflow-y: auto;
   }
-}
 
-@media (max-width: 760px) {
+  .tv-nav-tag,
+  .tv-nav-cta {
+    white-space: nowrap;
+  }
+
+  .tv-nav-cta {
+    flex: 0 0 auto;
+  }
+
+  .tv-hero {
+    flex: 0 0 auto;
+    min-height: auto;
+    align-items: flex-start;
+    padding: 30px 26px 34px;
+  }
+
   .tv-hero-inner {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 38px;
     text-align: center;
   }
 
   .tv-hero-copy {
     align-items: center;
+    grid-row: 1;
   }
 
   .tv-hero-copy .tv-cta,
@@ -7477,12 +7486,93 @@ button.graph-control-btn[title="Focus Selected"] {
   }
 
   .tv-portrait-stage {
-    width: min(82vw, 340px);
+    width: min(72vw, 400px);
     justify-self: center;
-    grid-row: 1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .tv-landing {
+    overflow-y: auto;
+  }
+
+  .tv-hero {
+    flex: 0 0 auto;
+    min-height: auto;
+    align-items: flex-start;
+    padding: 24px 18px 30px;
+  }
+
+  .tv-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    text-align: center;
   }
 
   .tv-hero-copy {
+    align-items: center;
+    grid-row: 1;
+  }
+
+  .tv-hero-copy .tv-cta,
+  .tv-hero-copy .tv-benefits {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tv-portrait-stage {
+    width: min(86vw, 360px);
+    justify-self: center;
     grid-row: 2;
+    margin-top: 4px;
+  }
+
+  .tv-nav-inner {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .tv-nav .logo-text {
+    font-size: 21px;
+  }
+
+  .tv-nav-actions {
+    gap: 8px;
+  }
+
+  .tv-nav-cta {
+    flex: 0 0 auto;
+    height: 36px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .tv-nav-cta em {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 9px;
+  }
+}
+
+/* Keep all navigation reachable on narrow phones: the pills become
+   icon-first so the header never clips or scrolls sideways. */
+@media (max-width: 470px) {
+  .tv-nav-cta {
+    padding: 0 8px;
+    gap: 3px;
+  }
+
+  .tv-nav-cta-label {
+    display: none;
+  }
+
+  .tv-nav-cta em {
+    min-width: 17px;
+    height: 17px;
   }
 }

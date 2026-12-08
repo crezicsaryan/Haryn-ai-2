@@ -30,6 +30,7 @@ import { generateRepositoryPdfReport } from './utils/pdfReport'
 import { buildVisibleGraph, formatBytes, phaseLabel, LANGUAGE_COLORS, LANGUAGE_LABELS, getNodeLanguageLabel, CATEGORY_NODE_COLORS, CATEGORY_LABELS, getNodeCategoryLabel, getNodeCategoryColor } from './graph-utils'
 import './App.css'
 import SecurityOffice from './components/SecurityOffice'
+import HarynAvatar from './components/HarynAvatar'
 
 const DEFAULT_CONFIG = {
   provider: 'openai',
@@ -187,7 +188,7 @@ function clampPercent(value) {
 
 function loadStoredConfig() {
   try {
-    const raw = window.localStorage.getItem('aliya-ai-config')
+    const raw = window.localStorage.getItem('haryn-ai-config')
     return raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : DEFAULT_CONFIG
   } catch {
     return DEFAULT_CONFIG
@@ -197,7 +198,7 @@ function loadStoredConfig() {
 const Logo = ({ large = false }) => (
   <div className={`app-logo ${large ? 'large' : ''}`}>
     <span className="logo-text">
-      Aliya<span className="logo-accent">AI</span>
+      HARYN<span className="logo-accent">AI</span>
     </span>
   </div>
 );
@@ -585,27 +586,6 @@ function buildFollowUps(analysis, messages) {
 
 function App() {
   const [showSecurityOffice, setShowSecurityOffice] = useState(() => window.location.hash === '#security-office')
-  const portraitVideoRef = useRef(null)
-
-  useEffect(() => {
-    if (showSecurityOffice) return undefined
-    const video = portraitVideoRef.current
-    if (!video) return undefined
-
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const syncMotionPreference = () => {
-      if (motionQuery.matches) {
-        video.pause()
-        video.currentTime = 0
-      } else {
-        video.play().catch(() => {})
-      }
-    }
-
-    syncMotionPreference()
-    motionQuery.addEventListener?.('change', syncMotionPreference)
-    return () => motionQuery.removeEventListener?.('change', syncMotionPreference)
-  }, [showSecurityOffice])
 
   useEffect(() => {
     const update = () => setShowSecurityOffice(window.location.hash === '#security-office')
@@ -649,7 +629,7 @@ function App() {
   const displayJobIdRef = useRef('')
   const [chatPanelHeight, setChatPanelHeight] = useState(() => {
     try {
-      const raw = window.localStorage.getItem('aliya-ai-chat-height')
+      const raw = window.localStorage.getItem('haryn-ai-chat-height')
       const value = raw ? Number(raw) : 320
       return Number.isFinite(value) ? Math.max(220, Math.min(720, value)) : 320
     } catch {
@@ -835,12 +815,12 @@ function App() {
   }, [showFilterMenu, updateFilterMenuPosition])
 
   useEffect(() => {
-    window.localStorage.setItem('aliya-ai-config', JSON.stringify(assistantConfig))
+    window.localStorage.setItem('haryn-ai-config', JSON.stringify(assistantConfig))
   }, [assistantConfig])
 
   useEffect(() => {
     try {
-      window.localStorage.setItem('aliya-ai-chat-height', String(chatPanelHeight))
+      window.localStorage.setItem('haryn-ai-chat-height', String(chatPanelHeight))
     } catch {
       // ignore
     }
@@ -1322,14 +1302,25 @@ function App() {
             <Logo />
             <span className="tv-nav-tag">Code intelligence</span>
             <div className="tv-nav-actions">
-              <button className="tv-nav-cta" onClick={openSecurityOffice}><ShieldCheck size={15} />Security Office</button>
+              <button
+                type="button"
+                className="tv-nav-cta"
+                onClick={openSecurityOffice}
+                aria-label="Security Office"
+                title="Security Office"
+              >
+                <ShieldCheck size={15} />
+                <span className="tv-nav-cta-label">Security Office</span>
+              </button>
               <button
                 type="button"
                 className="tv-nav-cta"
                 onClick={() => setShowRecentProjects(true)}
+                aria-label="Recent Projects"
+                title="Recent Projects"
               >
                 <Clock3 size={14} />
-                Recent Projects
+                <span className="tv-nav-cta-label">Recent Projects</span>
                 {recentProjects.length > 0 && <em>{recentProjects.length}</em>}
               </button>
             </div>
@@ -1351,7 +1342,7 @@ function App() {
               </h1>
 
               <p className="tv-lede">
-                Paste a repository URL. Aliya AI builds a clean architecture graph,
+                Paste a repository URL. HARYN AI builds a clean architecture graph,
                 repo-only answers, and report-ready evidence without extra setup.
               </p>
 
@@ -1423,20 +1414,8 @@ function App() {
               )}
             </div>
 
-            <aside className="tv-portrait-stage" aria-label="Aliya AI pixel assistant">
-              <video
-                ref={portraitVideoRef}
-                className="tv-portrait-video"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-        poster="/aliya-story-24s-poster.png"
-                aria-label="Animated pixel-art Aliya AI assistant"
-              >
-        <source src="/aliya-story-24s-alpha.webm" type="video/webm" />
-              </video>
+            <aside className="tv-portrait-stage" aria-label="Animated sticker mascot of Aryan Singh, creator of HARYN AI">
+              <HarynAvatar />
             </aside>
 
           </div>
@@ -1445,7 +1424,7 @@ function App() {
         <footer className="tv-footer">
           <span>Built for developers who need clarity, fast.</span>
           <div className="tv-badge">
-            CREATED BY <span>GOKUL RAJ</span>
+            CREATED & DEVELOPED BY <span>ARYAN SINGH</span>
           </div>
         </footer>
 
@@ -2027,7 +2006,7 @@ function App() {
                     <span className="assistant-wave-bar" />
                   </span>
                   <div className="chat-header-copy">
-                    <strong>Aliya AI</strong>
+                    <strong>HARYN AI</strong>
                     <span>
                       {aiReady
                         ? `${activeProviderInfo?.label || activeProvider} · ${effectiveModel || 'default'}`
@@ -2158,14 +2137,14 @@ function App() {
             return isChatExpanded ? createPortal(surface, document.body) : surface
           })() : (
             <div className="chat-collapsed">
-              <button className="open-chat-btn" onClick={() => setIsChatOpen(true)} title="Open Aliya AI assistant" aria-label="Open Aliya AI assistant">
+              <button className="open-chat-btn" onClick={() => setIsChatOpen(true)} title="Open HARYN AI assistant" aria-label="Open HARYN AI assistant">
                 <span className="open-chat-orb" aria-hidden="true">
                   <span className="assistant-wave-bar" />
                   <span className="assistant-wave-bar" />
                   <span className="assistant-wave-bar" />
                   <span className="assistant-wave-bar" />
                 </span>
-                <span className="open-chat-label">Aliya AI</span>
+                <span className="open-chat-label">HARYN AI</span>
               </button>
             </div>
           )}
@@ -2273,7 +2252,7 @@ function App() {
               </label>
               {activeProvider === 'custom' && (
                 <p className="settings-help">
-                  Custom endpoint uses <code>ALIYA_CUSTOM_BASE_URL</code> on the server (default: local Ollama at <code>http://localhost:11434/v1</code>). An API key is optional.
+                  Custom endpoint uses <code>HARYN_CUSTOM_BASE_URL</code> on the server (default: local Ollama at <code>http://localhost:11434/v1</code>). An API key is optional.
                 </p>
               )}
               {(activeProvider === 'ollama' || activeProvider === 'lmstudio') && (

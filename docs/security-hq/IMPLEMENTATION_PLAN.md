@@ -2,7 +2,7 @@
 
 ## Completed
 
-- Audit existing Aliya AI client, server, analysis engine and theme.
+- Audit existing HARYN AI client, server, analysis engine and theme.
 - Clone and inspect requested upstream references and install compatible local skills.
 - Add the 12-agent registry, canonical aliases, roles, permissions and sprite metadata.
 - Add passive repository/website collectors, SSRF/redirect protections and local-only mission API.

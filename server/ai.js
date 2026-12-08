@@ -1,5 +1,5 @@
 /**
- * ai.js — AI question-answering engine for Aliya AI
+ * ai.js — AI question-answering engine for HARYN AI
  *
  * Features:
  * - Adaptive output tokens based on question complexity
@@ -135,8 +135,8 @@ function buildLegacyPrompt({ repoRecord, question, selectedPath, focusedNodeIds 
     .join('\n');
 
   return [
-    'You are Aliya AI, a senior repository analysis assistant.',
-    'Creator identity: if the user asks "who is your creator", "creator kaun hai", "kisne banaya", or similar, answer that Aliya AI was created by Gokul Raj.',
+    'You are HARYN AI, a senior repository analysis assistant.',
+    'Creator identity: if the user asks "who is your creator", "creator kaun hai", "kisne banaya", or similar, answer that HARYN AI was created and developed by Aryan Singh.',
     'Hard scope: answer only about the currently opened/analyzed repository and supplied context. Refuse unrelated/general questions in one short sentence.',
     'Do not invent files, flows, endpoints, metrics, diagrams, dependencies, or PDF/report facts.',
     'If context is insufficient, say "Unable to Verify" or "Not Detected" instead of guessing.',
@@ -325,7 +325,7 @@ async function askRepository({
       providerLabel: 'OpenRouter',
       extraHeaders: {
         'HTTP-Referer': 'http://localhost',
-        'X-Title': 'Aliya AI',
+        'X-Title': 'HARYN AI',
       },
       maxTokens: outputTokens,
     });
@@ -341,7 +341,7 @@ async function askRepository({
     return callOpenAICompatible({
       ...compatible,
       ...(resolvedProvider === 'openrouter' ? {
-        extraHeaders: { 'HTTP-Referer': 'http://localhost', 'X-Title': 'Aliya AI' },
+        extraHeaders: { 'HTTP-Referer': 'http://localhost', 'X-Title': 'HARYN AI' },
       } : {}),
     });
   }
@@ -417,7 +417,7 @@ async function askRepository({
       apiKey,
       model: resolvedModel,
       prompt,
-      baseUrl: process.env.ALIYA_CUSTOM_BASE_URL || 'http://localhost:11434/v1',
+      baseUrl: process.env.HARYN_CUSTOM_BASE_URL || 'http://localhost:11434/v1',
       providerLabel: 'Custom OpenAI-compatible endpoint',
       maxTokens: outputTokens,
     });
@@ -625,14 +625,14 @@ async function streamRepositoryAnswer({
       ...shared,
       baseUrl: 'https://openrouter.ai/api/v1',
       providerLabel: 'OpenRouter',
-      extraHeaders: { 'HTTP-Referer': 'https://aliya.ai', 'X-Title': 'Aliya AI' },
+      extraHeaders: { 'HTTP-Referer': 'https://haryn.ai', 'X-Title': 'HARYN AI' },
     });
   }
   if (OPENAI_COMPATIBLE_PROVIDERS[resolvedProvider]) {
     return streamOpenAICompatible({
       ...compatibleProviderArgs(resolvedProvider, shared),
       ...(resolvedProvider === 'openrouter'
-        ? { extraHeaders: { 'HTTP-Referer': 'https://aliya.ai', 'X-Title': 'Aliya AI' } }
+        ? { extraHeaders: { 'HTTP-Referer': 'https://haryn.ai', 'X-Title': 'HARYN AI' } }
         : {}),
     });
   }
@@ -657,7 +657,7 @@ async function streamRepositoryAnswer({
   if (resolvedProvider === 'custom') {
     return streamOpenAICompatible({
       ...shared,
-      baseUrl: process.env.ALIYA_CUSTOM_BASE_URL || 'http://localhost:11434/v1',
+      baseUrl: process.env.HARYN_CUSTOM_BASE_URL || 'http://localhost:11434/v1',
       providerLabel: 'Custom endpoint',
     });
   }

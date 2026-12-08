@@ -55,7 +55,7 @@ function createCapsule(radius, length, material) {
   return new THREE.Mesh(geometry, material)
 }
 
-export function AliyaMascot3D() {
+export function HarynMascot3D() {
   const mountRef = useRef(null)
 
   useEffect(() => {
@@ -193,7 +193,7 @@ export function AliyaMascot3D() {
     hiSprite.scale.set(0.54, 0.33, 1)
     robot.add(hiSprite)
 
-    const nameSprite = makeTextSprite('Aliya AI', {
+    const nameSprite = makeTextSprite('HARYN AI', {
       width: 520,
       height: 150,
       font: '800 58px Inter, Arial, sans-serif',
@@ -283,5 +283,5 @@ export function AliyaMascot3D() {
     }
   }, [])
 
-  return <div ref={mountRef} className="aliya-mascot-canvas" aria-hidden="true" />
+  return <div ref={mountRef} className="haryn-mascot-canvas" aria-hidden="true" />
 }

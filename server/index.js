@@ -177,7 +177,8 @@ function persistCommitHistory(repoRecord, history) {
 app.get('/api/health', (req, res) => {
   res.json({
     ok: true,
-    name: 'Aliya AI',
+    name: 'HARYN AI',
+    author: 'Aryan Singh',
     version: '1.0.0',
   });
 });
@@ -706,12 +707,12 @@ app.get(/.*/, async (req, res) => {
 });
 
 app.listen(PORT, async () => {
-  console.log(`Aliya AI server running at http://localhost:${PORT}`);
+  console.log(`HARYN AI server running at http://localhost:${PORT}`);
 
   // Keep process alive for Node.js edge cases where server drops event loop
   setInterval(() => {}, 1000 * 60 * 60);
 
-  if (!process.env.ALIYA_SKIP_OPEN && process.env.NODE_ENV !== 'development') {
+  if (!process.env.HARYN_SKIP_OPEN && process.env.NODE_ENV !== 'development') {
     await openBrowser(`http://localhost:${PORT}`);
   }
 });

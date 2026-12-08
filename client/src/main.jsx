@@ -8,11 +8,11 @@ import ErrorBoundary from './ErrorBoundary.jsx'
 // promises) never reach the boundary — surface them in the console with a
 // hint instead of failing silently.
 window.addEventListener('error', (event) => {
-  console.error('[Aliya] Uncaught error:', event.error || event.message)
+  console.error('[Haryn] Uncaught error:', event.error || event.message)
 })
 
 window.addEventListener('unhandledrejection', (event) => {
-  console.error('[Aliya] Unhandled promise rejection:', event.reason)
+  console.error('[Haryn] Unhandled promise rejection:', event.reason)
 })
 
 createRoot(document.getElementById('root')).render(

@@ -1,4 +1,4 @@
-# DESIGN.md — Aliya AI
+# DESIGN.md — HARYN AI
 
 Reference material for intentional design decisions. **Adapt, don't copy.**
 

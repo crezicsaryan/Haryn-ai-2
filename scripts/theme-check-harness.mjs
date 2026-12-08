@@ -53,7 +53,7 @@ const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Aliya AI — theme contrast check</title>
+<title>HARYN AI — theme contrast check</title>
 <style>${indexCss}</style>
 <style>${appCss}</style>
 <style>

@@ -73,7 +73,7 @@ function validateRepoUrl(repoUrl) {
   }
 
   if (parsed.hostname !== 'github.com') {
-    throw new Error('Aliya AI currently accepts GitHub repository URLs only.');
+    throw new Error('HARYN AI currently accepts GitHub repository URLs only.');
   }
 
   const [, owner, repo] = parsed.pathname.replace(/\.git$/, '').split('/');

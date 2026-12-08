@@ -1,7 +1,8 @@
 {
-  "name": "aliya-ai",
+  "name": "haryn-ai",
   "version": "1.0.0",
   "description": "Local-first tool that helps developers understand any GitHub repository in seconds",
+  "author": "Aryan Singh",
   "main": "server/index.js",
   "files": [
     "bin/cli.js",
@@ -10,7 +11,7 @@
     "package.json"
   ],
   "bin": {
-    "aliya-ai": "./bin/cli.js"
+    "haryn-ai": "./bin/cli.js"
   },
   "engines": {
     "node": ">=20"
